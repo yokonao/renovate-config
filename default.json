@@ -57,6 +57,14 @@
       ],
       "groupName": "golangci-lint",
       "groupSlug": "golangci-lint"
+    },
+    {
+      "description": "Digest updates never carry releaseTimestamp into the branch-level stability check, so under timestamp-required renovate/stability-days stays pending forever (renovatebot/renovate#45202). Lookup still ages them against the matching version's timestamp.",
+      "matchUpdateTypes": [
+        "digest",
+        "pinDigest"
+      ],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
     }
   ]
 }
