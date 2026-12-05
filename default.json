@@ -1,0 +1,63 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate preset for yokonao repositories",
+  "extends": [
+    "config:best-practices",
+    ":timezone(Asia/Tokyo)"
+  ],
+  "schedule": [
+    "before 9am on monday"
+  ],
+  "minimumReleaseAge": "3 days",
+  "github-actions": {
+    "enabled": false
+  },
+  "postUpdateOptions": [
+    "gomodTidy"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Tool versions passed to actions",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/.+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "uses: (?<depName>goreleaser/goreleaser|golangci/golangci-lint)-action@\\S+(?: #[^\\n]*)?\\s+with:\\s+version: (?<currentValue>v[\\d.]+)"
+      ],
+      "datasourceTemplate": "github-releases"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Group minor and patch updates per manager, as Dependabot groups did",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "{{manager}} non-major",
+      "groupSlug": "{{manager}}-non-major"
+    },
+    {
+      "description": "Bump the go directive, which Renovate otherwise reads as a minimum",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepTypes": [
+        "golang"
+      ],
+      "rangeStrategy": "bump"
+    },
+    {
+      "description": "Keep golangci-lint in mise.toml and CI on the same version",
+      "matchPackageNames": [
+        "golangci/golangci-lint",
+        "golangci-lint",
+        "aqua:golangci/golangci-lint"
+      ],
+      "groupName": "golangci-lint",
+      "groupSlug": "golangci-lint"
+    }
+  ]
+}
