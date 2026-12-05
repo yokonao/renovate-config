@@ -5,9 +5,6 @@
     "config:best-practices",
     ":timezone(Asia/Tokyo)"
   ],
-  "schedule": [
-    "on monday"
-  ],
   "minimumReleaseAge": "3 days",
   "github-actions": {
     "enabled": false
