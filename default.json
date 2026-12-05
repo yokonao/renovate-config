@@ -65,6 +65,13 @@
         "pinDigest"
       ],
       "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "The java-version datasource (Adoptium) returns no releaseTimestamp, so under timestamp-required JDK updates stay pending forever. javaLTSVersions already limits them to vetted LTS releases.",
+      "matchDatasources": [
+        "java-version"
+      ],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
     }
   ]
 }
