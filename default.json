@@ -72,6 +72,13 @@
         "java-version"
       ],
       "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "Lock file maintenance has no releaseTimestamp, so under timestamp-required renovate/stability-days stays pending forever. Package managers enforce the release age instead (bunfig.toml, Gemfile cooldown, npm --before).",
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
     }
   ]
 }
