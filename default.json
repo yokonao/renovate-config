@@ -25,6 +25,20 @@
         "uses: (?<depName>goreleaser/goreleaser|golangci/golangci-lint)-action@\\S+(?: #[^\\n]*)?\\s+with:\\s+version: (?<currentValue>v[\\d.]+)"
       ],
       "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "description": "Bun version passed to setup-bun, which cannot read mise.toml",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/.+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "uses: oven-sh/setup-bun@\\S+(?: #[^\\n]*)?\\s+with:\\s+bun-version: (?<currentValue>[\\d.]+)"
+      ],
+      "depNameTemplate": "bun",
+      "packageNameTemplate": "oven-sh/bun",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^bun-v(?<version>\\S+)"
     }
   ],
   "packageRules": [
@@ -57,6 +71,14 @@
       ],
       "groupName": "golangci-lint",
       "groupSlug": "golangci-lint"
+    },
+    {
+      "description": "Keep Bun in mise.toml and CI on the same version",
+      "matchPackageNames": [
+        "oven-sh/bun"
+      ],
+      "groupName": "Bun",
+      "groupSlug": "bun"
     },
     {
       "description": "Digest updates never carry releaseTimestamp into the branch-level stability check, so under timestamp-required renovate/stability-days stays pending forever (renovatebot/renovate#45202). Lookup still ages them against the matching version's timestamp.",
